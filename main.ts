@@ -41,6 +41,15 @@ function check(line: string): void {
   if (/[\r\n]/.test(line)) {
     throw new Error('entry must be a single line');
   }
+  // The task asks for one sentence excusing another delay: refuse to
+  // write a line that lost its sentence shape or its delay in an edit.
+  const sentences = line.split(/[.!?]+/).filter((s) => s.trim().length > 0);
+  if (sentences.length !== 1) {
+    throw new Error(`entry must be one sentence, found ${sentences.length}`);
+  }
+  if (!/delay/i.test(line)) {
+    throw new Error('entry must excuse a delay');
+  }
 }
 
 function main(): void {
